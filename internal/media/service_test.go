@@ -75,6 +75,18 @@ func TestUploadValidation(t *testing.T) {
 	if err != nil || f.Mime != "application/pdf" {
 		t.Fatalf("pdf: %v %+v", err, f)
 	}
+	// An APK is a ZIP: kept as .apk with the Android type, in the "files" category.
+	apk := append([]byte("PK\x03\x04"), bytes.Repeat([]byte{0}, 26)...)
+	f, err = svc.Upload(ctx, site, 0, "lqz-customer.apk", bytes.NewReader(apk))
+	if err != nil || f.Mime != "application/vnd.android.package-archive" || !strings.HasSuffix(f.Key, ".apk") ||
+		media.Category(f.Mime) != "files" {
+		t.Fatalf("apk: %v %+v", err, f)
+	}
+	// Any other ZIP stays a .zip.
+	f, err = svc.Upload(ctx, site, 0, "bundle.zip", bytes.NewReader(apk))
+	if err != nil || f.Mime != "application/zip" || !strings.HasSuffix(f.Key, ".zip") {
+		t.Fatalf("zip: %v %+v", err, f)
+	}
 }
 
 func TestLibraryOperations(t *testing.T) {

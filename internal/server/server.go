@@ -86,6 +86,9 @@ func serveLocal(l *media.Local) http.HandlerFunc {
 			return
 		}
 		ctype := mime.TypeByExtension(path.Ext(key))
+		if path.Ext(key) == ".apk" { // not in every system's MIME table
+			ctype = "application/vnd.android.package-archive"
+		}
 		if ctype == "" {
 			ctype = "application/octet-stream"
 		}

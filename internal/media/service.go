@@ -83,6 +83,9 @@ var zipBased = map[string]string{
 	".pptx": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 	".odt":  "application/vnd.oasis.opendocument.text",
 	".ods":  "application/vnd.oasis.opendocument.spreadsheet",
+	// Android apps installed from a website ("files" in media fields). Phones only offer to
+	// install a file named .apk; stored as .zip they would just save an archive.
+	".apk": "application/vnd.android.package-archive",
 }
 
 // textBased are plain-text formats identified by extension.
