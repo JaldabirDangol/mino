@@ -54,7 +54,7 @@
 <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 {{if .Picker}}md:grid-cols-4 lg:grid-cols-6{{else}}md:grid-cols-4 xl:grid-cols-6{{end}}">
   {{range .Files}}
   <li>
-    <button type="button" class="group block w-full overflow-hidden rounded-box border border-base-300 bg-base-100 text-left hover:border-primary focus-visible:border-primary"
+    <button type="button" class="group block w-full overflow-hidden rounded-box border border-base-300 bg-base-100 text-left hover:border-primary focus-visible:border-primary" title="{{.Name}}"
       {{if $.Data.Picker}}
         @click="$dispatch('media-pick', { field: {{jsonAttr $.Data.Field}}, item: { id: {{.ID}}, label: {{jsonAttr .Name}}, thumb: {{if .IsImage}}{{jsonAttr .URL}}{{else}}''{{end}}, mime: {{jsonAttr .Mime}} } }); Mino.toast('success', {{jsonAttr .Name}} + ' added'){{if not $.Data.Multiple}}; document.getElementById('modal').close(){{end}}"
       {{else}}

@@ -159,7 +159,7 @@
     <template x-for="(it, i) in items" :key="it.id">
       <li class="flex items-center gap-2 rounded-lg bg-base-200/70 px-2.5 py-1.5 text-sm">
         <span class="font-mono text-xs text-base-content/50" x-text="'#' + it.id"></span>
-        <span class="min-w-0 flex-1 truncate" x-text="it.label"></span>
+        <span class="min-w-0 flex-1 truncate" x-text="it.label" :title="it.label"></span>
         {{if not $ro}}
         <template x-if="multiple && items.length > 1">
           <span class="flex">
@@ -213,7 +213,7 @@
       <figure class="group relative w-32 overflow-hidden rounded-lg border border-base-300 bg-base-200">
         <template x-if="it.thumb"><img :src="it.thumb" :alt="it.label" class="h-24 w-full object-cover" loading="lazy"></template>
         <template x-if="!it.thumb"><div class="grid h-24 place-items-center text-base-content/50">{{icon "file" "size-7"}}</div></template>
-        <figcaption class="truncate px-2 py-1 text-xs" x-text="it.label"></figcaption>
+        <figcaption class="truncate px-2 py-1 text-xs" x-text="it.label" :title="it.label"></figcaption>
         {{if not $ro}}<button type="button" class="btn btn-circle btn-xs absolute top-1 right-1 opacity-90" @click="remove(i)" :aria-label="'Remove ' + it.label">{{icon "x" "size-3"}}</button>{{end}}
       </figure>
     </template>
